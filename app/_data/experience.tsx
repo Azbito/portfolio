@@ -1,5 +1,7 @@
 import GFChaos from "~/assets/icons/gfchaos.webp"
 import bood from "~/assets/icons/bood.png"
+import Gargantua from "~/assets/icons/gargantua.png"
+
 import { Earth, Linkedin } from "lucide-react"
 import { ReactElement, ReactNode } from "react"
 
@@ -21,6 +23,31 @@ export interface ExperiencesProps {
 }
 
 export const experiences: ExperiencesProps[] = [
+	{
+		key: "project-gargantua-work",
+		icon: Gargantua,
+		startTime: "2026-05-23T00:00:00.000Z",
+		role: "fullstack-developer",
+		title: "Gargantua Technologies",
+		endTime: "now",
+		technologies: [
+			"NestJS",
+			"Next.js",
+			"Typescript",
+			"CASL",
+			"Docker",
+			"Tailwind CSS",
+			"Tanstack",
+			"Zod",
+		],
+		links: [
+			{
+				url: "https://www.gargantuatechnologies.com/",
+				icon: <Earth className="mr-1 h-4 w-4" />,
+				label: "Website",
+			},
+		],
+	},
 	{
 		key: "project-metropole-work",
 		icon: (
