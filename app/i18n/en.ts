@@ -11,6 +11,8 @@ export const en = {
 	iAm: "My name is",
 	"software-engineer": "Software Engineer",
 	"fullstack-developer": "Fullstack Developer",
+	"mid-fullstack-developer": "Mid-level Fullstack Developer",
+
 	about: "About",
 	name: "Thiago",
 	contactMe: "Contact",

@@ -23,10 +23,12 @@ export function Intro() {
 				<div className="flex flex-col w-full min-w-0">
 					{!mobile && (
 						<BlurFade delay={0.4}>
-							<h1 className="text-5xl w-full">{t("role")}</h1>
+							<h1 className="text-5xl w-full font-bold tracking-tight text-brand-gradient leading-tight">
+								{t("role")}
+							</h1>
 							<h2 className="mt-4 text-lg w-full">
 								{t("iAm")}{" "}
-								<strong className="bg-brand-primary px-2 py-2 rounded-full inline-block">
+								<strong className="bg-brand-primary text-white px-3 py-1 rounded-full inline-block shadow-[0_8px_24px_-6px_var(--brand-primary)] ring-1 ring-white/20">
 									{t("name")}
 								</strong>
 							</h2>
@@ -40,7 +42,7 @@ export function Intro() {
 							>
 								<Avatar src={Me} />
 								<div className="flex flex-col flex-1 min-w-0 justify-end">
-									<h1 className="text-4xl max-[700px]:text-2xl text-end">
+									<h1 className="text-4xl max-[700px]:text-2xl text-end font-bold tracking-tight text-brand-gradient leading-tight">
 										{t("role")}
 									</h1>
 									<h2 className="mt-4 text-lg text-end">
@@ -54,10 +56,14 @@ export function Intro() {
 						</div>
 					)}
 					<BlurFade delay={0.6}>
-						<h3 className="text-3xl font-bold mt-4">
-							{t("about")}
+						<h3 className="text-3xl font-bold mt-8 relative inline-block">
+							<span className="relative z-10">{t("about")}</span>
+							<span
+								aria-hidden
+								className="absolute -bottom-1 left-0 h-2 w-2/3 bg-brand-primary/30 rounded-full blur-sm"
+							/>
 						</h3>
-						<Card className="w-full mt-2 p-8 ">
+						<Card className="w-full mt-3 p-8 backdrop-blur-sm bg-card/70 border-border/60 ring-brand-hover">
 							<SafeHTML
 								className={cn(
 									mobile ? "text-start" : "text-end",

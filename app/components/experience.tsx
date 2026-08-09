@@ -27,12 +27,14 @@ function ProfessionalCard({
 	return (
 		<button
 			onClick={() => setExpanded(!expanded)}
-			className={cn("flex flex-col w-full space-y-4")}
+			className={cn(
+				"group flex flex-col w-full space-y-4 text-left rounded-xl p-4 -mx-4 transition-colors hover:bg-card/40",
+			)}
 		>
 			<div className="flex items-center gap-4 w-full">
 				<div
 					className={cn(
-						"shadow-md overflow-hidden w-18 h-18 max-[500px]:w-10 max-[500px]:h-10 max-[500px]:min-w-10 max-[500px]:min-h-10 rounded-full flex items-center justify-center",
+						"relative shadow-md overflow-hidden w-18 h-18 max-[500px]:w-10 max-[500px]:h-10 max-[500px]:min-w-10 max-[500px]:min-h-10 rounded-full flex items-center justify-center ring-1 ring-brand-primary/30 transition-shadow duration-300 group-hover:shadow-[0_0_0_4px_color-mix(in_oklab,var(--brand-primary)_25%,transparent)]",
 						!title?.includes("bood")
 							? "dark:bg-white bg-black"
 							: "bg-white",
@@ -56,7 +58,9 @@ function ProfessionalCard({
 				</div>
 				<div className="flex items-center justify-center gap-4">
 					<div className="flex flex-col items-start justify-start">
-						<h3 className="font-bold text-xl">{title}</h3>
+						<h3 className="font-bold text-xl tracking-tight">
+							{title}
+						</h3>
 						<>
 							{formatMonthYear(startTime)} –{" "}
 							{endTime === "now"
@@ -64,7 +68,9 @@ function ProfessionalCard({
 								: formatMonthYear(endTime)}
 						</>
 
-						<p>{role}</p>
+						<p className="text-sm text-foreground/80 mt-1">
+							{role}
+						</p>
 					</div>
 					<ArrowDown
 						className={cn(
@@ -88,7 +94,9 @@ function ProfessionalCard({
 					ease: [0.16, 1, 0.3, 1],
 				}}
 			>
-				<SafeHTML className="text-start" content={description} />
+				{description && (
+					<SafeHTML className="text-start" content={description} />
+				)}
 				<div className="flex flex-wrap gap-2">
 					{technologies.map((item) => (
 						<Badge key={item}>{item}</Badge>
@@ -130,8 +138,14 @@ export function ProfessionalExperience() {
 	return (
 		<div className="flex flex-col gap-16 w-full mt-32">
 			<BlurFade delay={0.6}>
-				<h3 className="font-bold text-3xl">
-					{t("professionalExperience")}
+				<h3 className="font-bold text-3xl relative inline-block w-fit">
+					<span className="relative z-10">
+						{t("professionalExperience")}
+					</span>
+					<span
+						aria-hidden
+						className="absolute -bottom-1 left-0 h-2 w-2/3 bg-brand-primary/30 rounded-full blur-sm"
+					/>
 				</h3>
 			</BlurFade>
 			{orderedExperiences.map((item, index) => (

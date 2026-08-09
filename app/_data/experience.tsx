@@ -27,7 +27,7 @@ export const experiences: ExperiencesProps[] = [
 		key: "project-gargantua-work",
 		icon: Gargantua,
 		startTime: "2026-05-23T00:00:00.000Z",
-		role: "fullstack-developer",
+		role: "mid-fullstack-developer",
 		title: "Gargantua Technologies",
 		endTime: "now",
 		technologies: [
@@ -66,7 +66,7 @@ export const experiences: ExperiencesProps[] = [
 		title: "Metrópole",
 		role: "fullstack-developer",
 		startTime: "2025-05-20T00:00:00.000Z",
-		endTime: "now",
+		endTime: "2026-05-20T00:00:00.000Z",
 		technologies: [
 			"Typescript",
 			"ReactJS",

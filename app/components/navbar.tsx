@@ -9,11 +9,13 @@ export function Dock() {
 
 	return (
 		<nav
-			className="fixed
+			className="fixed z-50
       left-1/2 bottom-4 -translate-x-1/2
       flex flex-row items-center space-x-6
-      bg-white/70 dark:bg-gray-900/70 backdrop-blur-md
-      rounded-full p-2 shadow-lg
+      bg-white/60 dark:bg-gray-900/60 backdrop-blur-xl
+      rounded-full p-2
+      ring-1 ring-brand-primary/20
+      shadow-[0_8px_32px_-8px_var(--brand-primary)]
       h-fit
 
       md:left-4 md:top-1/2 md:-translate-y-1/2 md:translate-x-0

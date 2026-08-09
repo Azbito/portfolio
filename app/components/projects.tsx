@@ -24,9 +24,9 @@ function ProjectCard({
 	const { t } = useTranslation()
 
 	return (
-		<Card className="h-full flex flex-col justify-between px-8 transition-all cursor-default hover:scale-105">
+		<Card className="card-shine ring-brand-hover h-full flex flex-col justify-between px-8 cursor-default bg-card/70 backdrop-blur-sm border-border/60 hover:-translate-y-1">
 			<div>
-				<h4 className="font-bold text-xl">{title}</h4>
+				<h4 className="font-bold text-xl tracking-tight">{title}</h4>
 				{description.includes("<") ? (
 					<SafeHTML content={description} />
 				) : (
@@ -56,8 +56,12 @@ export function Projects() {
 	return (
 		<div className="flex flex-col">
 			<BlurFade>
-				<h3 className="font-bold text-3xl mt-32 mb-16">
-					{t("projects")}
+				<h3 className="font-bold text-3xl mt-32 mb-16 relative inline-block w-fit">
+					<span className="relative z-10">{t("projects")}</span>
+					<span
+						aria-hidden
+						className="absolute -bottom-1 left-0 h-2 w-2/3 bg-brand-primary/30 rounded-full blur-sm"
+					/>
 				</h3>
 			</BlurFade>
 			<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

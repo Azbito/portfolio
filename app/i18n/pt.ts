@@ -9,6 +9,7 @@ export const pt = {
 	iAm: "Me chamo",
 	"software-engineer": "Engenheiro de Software",
 	"fullstack-developer": "Desenvolvedor Fullstack",
+	"mid-fullstack-developer": "Desenvolvedor Fullstack Pleno",
 	about: "Sobre",
 	name: "Thiago",
 	contactMe: "Contato",

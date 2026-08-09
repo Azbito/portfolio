@@ -11,6 +11,7 @@ import "./tailwind.css"
 import { TranslationProvider } from "./contexts/translation"
 import { PopUpProvider } from "./contexts/popup"
 import { Dock } from "./components/navbar"
+import { CursorGlow } from "./components/cursor-glow"
 
 export const links: LinksFunction = () => [
 	{ rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -50,7 +51,16 @@ export default function App() {
 	return (
 		<TranslationProvider>
 			<PopUpProvider>
-				<div className="bg-background font-gravitas">
+				<div className="relative bg-background font-gravitas isolate">
+					<div
+						aria-hidden
+						className="pointer-events-none fixed inset-0 -z-10 bg-glow animate-brand-pulse"
+					/>
+					<div
+						aria-hidden
+						className="pointer-events-none fixed inset-0 -z-10 bg-grid opacity-60"
+					/>
+					<CursorGlow />
 					<Outlet />
 				</div>
 				<Dock />
