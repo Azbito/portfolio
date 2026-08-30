@@ -1,13 +1,30 @@
-export function Avatar({ src }: { src: string }) {
+import { cn } from "~/lib/utils"
+
+type PortraitProps = {
+	src: string
+	caption: string
+	className?: string
+}
+
+export function Portrait({ src, caption, className }: PortraitProps) {
 	return (
-		<div className="relative">
-			<div
-				aria-hidden
-				className="absolute -inset-4 rounded-[99rem] bg-brand-primary/40 blur-2xl -z-10 animate-brand-pulse"
-			/>
-			<div className="min-w-62 max-w-62 h-90 shadow-[0_24px_60px_-12px_var(--brand-primary-darker)] rounded-tl-[16rem] rounded-tr-[99rem] rounded-b-[99rem] overflow-hidden flex items-end justify-center bg-brand-primary ring-1 ring-white/20 transition-transform duration-500 hover:-translate-y-1">
-				<img src={src} alt="" className="w-auto h-80" />
+		<figure className={cn("group w-full", className)}>
+			<div className="relative aspect-4/5 overflow-hidden rounded-lg border border-line bg-ground-sunk">
+				<span
+					aria-hidden
+					className="absolute inset-0 bg-linear-to-b from-accent-soft to-transparent"
+				/>
+				<img
+					src={src}
+					alt=""
+					className="relative h-full w-full object-contain object-bottom saturate-[0.9] transition duration-500 group-hover:saturate-100"
+				/>
+				<span
+					aria-hidden
+					className="rule-accent absolute inset-x-0 bottom-0 h-px"
+				/>
 			</div>
-		</div>
+			<figcaption className="meta mt-3">{caption}</figcaption>
+		</figure>
 	)
 }

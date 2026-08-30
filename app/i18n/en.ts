@@ -90,4 +90,45 @@ CLI developed for CPU monitoring
 	"project-forum": `
 A fullstack forum project. Authentication is done by JWT token. Users can post their opinions with the community, delete their own posts and also use their own profile picture by uploading them to AWS S3 bucket.
 `,
+
+	present: "present",
+	copyFailed: "Couldn't copy. Use:",
+	privateLabel: "Private",
+	sectionIntro: "Intro",
+	pageMap: "Page map",
+
+	heroHeadline: "From pixel to opcode.",
+	tagline:
+		"I ship production web products, and go down to assembly when the bug lives below the application layer.",
+	portraitCaption: "Thiago, software engineer",
+
+	fieldCurrent: "Now",
+	fieldRole: "Role",
+	fieldSince: "Since",
+	fieldFocus: "Focus",
+	focusValue: "Product · Systems · Low level",
+
+	viewWork: "See work",
+	copyEmail: "Copy email",
+	current: "Current",
+
+	durationYear: "yr",
+	durationYears: "yrs",
+	durationMonth: "mo",
+	durationMonths: "mos",
+
+	unitCompanies: "companies",
+	unitTools: "tools",
+	unitProjects: "projects",
+
+	groupLanguages: "Languages",
+	groupFrontend: "Front-end",
+	groupBackend: "Back-end",
+	groupData: "Data",
+	groupInfra: "Infra & cloud",
+
+	contactTitle: "Let's build something",
+	contactBody:
+		"Open to conversations about product, systems, and the problems nobody wants to debug.",
+	builtWith: "Built with Remix and Tailwind CSS",
 } as const

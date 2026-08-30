@@ -1,79 +1,87 @@
+import { ArrowDownRight } from "lucide-react"
 import Me from "~/assets/photos/me/2.png"
+import { experiences } from "~/_data/experience"
+import { Portrait } from "~/components/avatar"
+import { CopyEmailButton } from "~/components/copy-email-button"
+import { Reveal } from "~/components/reveal"
 import { useTranslation } from "~/hooks/useTranslation"
-import { Avatar } from "~/components/avatar"
-import { BlurFade } from "./blur-fade"
-import { useMediaQuery } from "~/hooks/useMediaQuery"
-import { Card } from "./ui/card"
-import { SafeHTML } from "./safe-html"
-import { cn } from "~/lib/utils"
+import { TranslationKeys } from "~/i18n"
+import { formatMonthYear } from "~/utils/date"
+
+function SpecField({ label, value }: { label: string; value: string }) {
+	return (
+		<div className="border-t border-line py-4 lg:border-l lg:px-6 lg:first:border-l-0 lg:first:pl-0">
+			<dt className="meta">{label}</dt>
+			<dd className="meta-value mt-1.5">{value}</dd>
+		</div>
+	)
+}
 
 export function Intro() {
-	const { t } = useTranslation()
-	const mobile = useMediaQuery("(max-width: 1000px)")
+	const { t, language } = useTranslation()
+
+	const currentRole = experiences.find((item) => item.endTime === "now")
+	const firstStart = experiences.reduce(
+		(earliest, item) =>
+			item.startTime < earliest ? item.startTime : earliest,
+		experiences[0].startTime,
+	)
 
 	return (
-		<div className="flex gap-4 w-full max-[1000px]:flex-col">
-			{!mobile && (
-				<BlurFade delay={0.4}>
-					<Avatar src={Me} />
-				</BlurFade>
-			)}
+		<section id="top" className="w-full scroll-mt-24 pt-20 sm:pt-28">
+			<div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-12">
+				<Reveal className="order-2 lg:order-1 lg:col-span-8">
+					<h1 className="display text-[clamp(2.75rem,8.5vw,6.5rem)]">
+						{t("heroHeadline")}
+					</h1>
 
-			<div className="flex-1 min-w-0 flex items-start justify-between">
-				<div className="flex flex-col w-full min-w-0">
-					{!mobile && (
-						<BlurFade delay={0.4}>
-							<h1 className="text-5xl w-full font-bold tracking-tight text-brand-gradient leading-tight">
-								{t("role")}
-							</h1>
-							<h2 className="mt-4 text-lg w-full">
-								{t("iAm")}{" "}
-								<strong className="bg-brand-primary text-white px-3 py-1 rounded-full inline-block shadow-[0_8px_24px_-6px_var(--brand-primary)] ring-1 ring-white/20">
-									{t("name")}
-								</strong>
-							</h2>
-						</BlurFade>
-					)}
-					{mobile && (
-						<div className="flex flex-col w-full min-w-0 ">
-							<BlurFade
-								className="flex w-full gap-4 max-[570px]:flex-col"
-								delay={0.4}
-							>
-								<Avatar src={Me} />
-								<div className="flex flex-col flex-1 min-w-0 justify-end">
-									<h1 className="text-4xl max-[700px]:text-2xl text-end font-bold tracking-tight text-brand-gradient leading-tight">
-										{t("role")}
-									</h1>
-									<h2 className="mt-4 text-lg text-end">
-										{t("iAm")}{" "}
-										<strong className="bg-brand-primary px-2 py-2 rounded-full inline-block">
-											{t("name")}
-										</strong>
-									</h2>
-								</div>
-							</BlurFade>
-						</div>
-					)}
-					<BlurFade delay={0.6}>
-						<h3 className="text-3xl font-bold mt-8 relative inline-block">
-							<span className="relative z-10">{t("about")}</span>
-							<span
-								aria-hidden
-								className="absolute -bottom-1 left-0 h-2 w-2/3 bg-brand-primary/30 rounded-full blur-sm"
-							/>
-						</h3>
-						<Card className="w-full mt-3 p-8 backdrop-blur-sm bg-card/70 border-border/60 ring-brand-hover">
-							<SafeHTML
-								className={cn(
-									mobile ? "text-start" : "text-end",
-								)}
-								content={t("history")}
-							/>
-						</Card>
-					</BlurFade>
-				</div>
+					<p className="prose-body mt-8 text-lg">{t("tagline")}</p>
+
+					<div className="mt-10 flex flex-wrap items-center gap-3">
+						<a href="#work" className="btn-accent">
+							{t("viewWork")}
+							<ArrowDownRight className="h-4 w-4" />
+						</a>
+						<CopyEmailButton />
+					</div>
+				</Reveal>
+
+				<Reveal
+					className="order-1 max-w-64 lg:order-2 lg:col-span-4 lg:max-w-none lg:justify-self-end"
+					delay={0.1}
+				>
+					<Portrait
+						src={Me}
+						caption={t("portraitCaption")}
+						className="lg:w-64"
+					/>
+				</Reveal>
 			</div>
-		</div>
+
+			<Reveal delay={0.2}>
+				<dl className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+					<SpecField
+						label={t("fieldCurrent")}
+						value={currentRole?.title ?? "—"}
+					/>
+					<SpecField
+						label={t("fieldRole")}
+						value={
+							currentRole
+								? t(currentRole.role as TranslationKeys)
+								: "—"
+						}
+					/>
+					<SpecField
+						label={t("fieldSince")}
+						value={formatMonthYear(firstStart, language)}
+					/>
+					<SpecField
+						label={t("fieldFocus")}
+						value={t("focusValue")}
+					/>
+				</dl>
+			</Reveal>
+		</section>
 	)
 }

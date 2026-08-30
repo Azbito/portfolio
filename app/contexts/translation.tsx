@@ -1,11 +1,10 @@
 import {
 	createContext,
-	useContext,
-	useState,
 	ReactNode,
 	useCallback,
 	useEffect,
 	useMemo,
+	useState,
 } from "react"
 import { Language } from "~/i18n"
 
@@ -14,42 +13,45 @@ interface TranslationContextType {
 	setLanguage: (lang: Language) => void
 }
 
+const HTML_LANG = {
+	pt: "pt-BR",
+	en: "en",
+} as const
+
+const STORAGE_KEY = "language"
+
 export const TranslationContext = createContext<
 	TranslationContextType | undefined
 >(undefined)
 
 export function TranslationProvider({ children }: { children: ReactNode }) {
-	const [language, setLanguage] = useState<Language>("pt")
-	const [firstLoad, setFirstLoad] = useState<boolean>(true)
+	const [language, setLanguageState] = useState<Language>("pt")
 
-	const handleLanguageWatcher = useCallback(() => {
-		if (typeof window !== "undefined") {
-			localStorage.setItem("language", language)
-		}
-	}, [language])
-
-	const handleFirstLoadLanguage = useCallback(() => {
-		const storedLanguage = localStorage.getItem("language")
-		if (storedLanguage) {
-			setLanguage(storedLanguage as Language)
-		}
-		setFirstLoad(false)
+	useEffect(() => {
+		const stored = localStorage.getItem(STORAGE_KEY)
+		if (stored === "pt" || stored === "en") setLanguageState(stored)
 	}, [])
 
 	useEffect(() => {
-		if (firstLoad) {
-			handleFirstLoadLanguage()
-		}
-	}, [firstLoad, handleFirstLoadLanguage])
+		document.documentElement.lang = HTML_LANG[language]
+	}, [language])
 
-	useEffect(() => {
-		if (!firstLoad) {
-			handleLanguageWatcher()
+	const setLanguage = useCallback((next: Language) => {
+		setLanguageState(next)
+		try {
+			localStorage.setItem(STORAGE_KEY, next)
+		} catch {
+			// Storage can be blocked; the choice still applies for this visit.
 		}
-	}, [firstLoad, language, handleLanguageWatcher])
+	}, [])
+
+	const value = useMemo(
+		() => ({ language, setLanguage }),
+		[language, setLanguage],
+	)
 
 	return (
-		<TranslationContext.Provider value={{ language, setLanguage }}>
+		<TranslationContext.Provider value={value}>
 			{children}
 		</TranslationContext.Provider>
 	)

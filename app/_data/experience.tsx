@@ -11,6 +11,16 @@ interface LinksProps {
 	label: string
 }
 
+/** Plate the logo needs to stay legible in both themes. */
+export const LogoPlate = {
+	/** Solid black on light, solid white on dark. */
+	INVERT: "invert",
+	/** Always white — the mark carries its own colours. */
+	WHITE: "white",
+} as const
+
+export type LogoPlate = (typeof LogoPlate)[keyof typeof LogoPlate]
+
 export interface ExperiencesProps {
 	icon: string | ReactNode
 	title: string
@@ -20,6 +30,9 @@ export interface ExperiencesProps {
 	key: string
 	technologies: string[]
 	links: LinksProps[]
+	plate: LogoPlate
+	/** Monochrome mark that has to be flipped to contrast with the plate. */
+	flipMark?: boolean
 }
 
 export const experiences: ExperiencesProps[] = [
@@ -30,6 +43,7 @@ export const experiences: ExperiencesProps[] = [
 		role: "mid-fullstack-developer",
 		title: "Gargantua Technologies",
 		endTime: "now",
+		plate: LogoPlate.INVERT,
 		technologies: [
 			"NestJS",
 			"Next.js",
@@ -43,7 +57,7 @@ export const experiences: ExperiencesProps[] = [
 		links: [
 			{
 				url: "https://www.gargantuatechnologies.com/",
-				icon: <Earth className="mr-1 h-4 w-4" />,
+				icon: <Earth className="h-3.5 w-3.5" />,
 				label: "Website",
 			},
 		],
@@ -55,7 +69,7 @@ export const experiences: ExperiencesProps[] = [
 				fill="none"
 				xmlns="http://www.w3.org/2000/svg"
 				viewBox="0 0 60 40"
-				className="w-10 h-10 flex items-center justify-center"
+				className="h-7 w-7"
 			>
 				<path
 					fill="#BBDE1A"
@@ -67,6 +81,7 @@ export const experiences: ExperiencesProps[] = [
 		role: "fullstack-developer",
 		startTime: "2025-05-20T00:00:00.000Z",
 		endTime: "2026-05-20T00:00:00.000Z",
+		plate: LogoPlate.INVERT,
 		technologies: [
 			"Typescript",
 			"ReactJS",
@@ -87,7 +102,7 @@ export const experiences: ExperiencesProps[] = [
 		links: [
 			{
 				url: "https://metropole.gg/",
-				icon: <Earth className="mr-1 h-4 w-4" />,
+				icon: <Earth className="h-3.5 w-3.5" />,
 				label: "Website",
 			},
 		],
@@ -100,6 +115,8 @@ export const experiences: ExperiencesProps[] = [
 		role: "software-engineer",
 		startTime: "2023-11-01T00:00:00.000Z",
 		endTime: "2024-03-01T00:00:00.000Z",
+		plate: LogoPlate.INVERT,
+		flipMark: true,
 		technologies: [
 			"Typescript",
 			"NextJS",
@@ -113,7 +130,7 @@ export const experiences: ExperiencesProps[] = [
 		links: [
 			{
 				url: "https://gfchaos.com",
-				icon: <Earth className="mr-1 h-4 w-4" />,
+				icon: <Earth className="h-3.5 w-3.5" />,
 				label: "Website",
 			},
 		],
@@ -125,6 +142,7 @@ export const experiences: ExperiencesProps[] = [
 		role: "fullstack-developer",
 		startTime: "2024-05-01T00:00:00.000Z",
 		endTime: "2025-05-01T00:00:00.000Z",
+		plate: LogoPlate.WHITE,
 		technologies: [
 			"Typescript",
 			"Javascript",
@@ -139,12 +157,12 @@ export const experiences: ExperiencesProps[] = [
 			{
 				label: "Website",
 				url: "https://www.bood.com.br",
-				icon: <Earth className="mr-1 h-4 w-4" />,
+				icon: <Earth className="h-3.5 w-3.5" />,
 			},
 			{
 				label: "LinkedIn",
 				url: "https://www.linkedin.com/company/bood-inova%C3%A7%C3%B5es/",
-				icon: <Linkedin className="mr-1 h-4 w-4" />,
+				icon: <Linkedin className="h-3.5 w-3.5" />,
 			},
 		],
 	},

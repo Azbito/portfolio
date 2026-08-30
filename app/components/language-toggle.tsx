@@ -1,29 +1,31 @@
-"use client"
-
-import { Button } from "./ui/button"
 import { useTranslation } from "~/hooks/useTranslation"
+import { cn } from "~/lib/utils"
+
+const LANGUAGES = ["pt", "en"] as const
 
 export function LanguageToggle() {
 	const { language, setLanguage } = useTranslation()
 
-	const toggleLanguage = () => {
-		setLanguage(language === "en" ? "pt" : "en")
-	}
-
 	return (
-		<Button
-			variant="ghost"
+		<button
 			type="button"
-			size="icon"
-			className="px-2"
-			onClick={toggleLanguage}
+			onClick={() => setLanguage(language === "en" ? "pt" : "en")}
+			className="icon-button w-auto gap-1 px-2"
 		>
-			<span className="text-[1.1rem] dark:hidden">
-				{language === "en" ? "🇬🇧" : "🇧🇷"}
-			</span>
-			<span className="hidden text-[1.1rem] dark:inline">
-				{language === "en" ? "🇬🇧" : "🇧🇷"}
-			</span>
-		</Button>
+			{LANGUAGES.map((code, index) => (
+				<span key={code} className="flex items-center gap-1">
+					{index > 0 && (
+						<span aria-hidden className="text-dim/40">
+							/
+						</span>
+					)}
+					<span
+						className={cn("meta", language === code && "text-ink")}
+					>
+						{code}
+					</span>
+				</span>
+			))}
+		</button>
 	)
 }

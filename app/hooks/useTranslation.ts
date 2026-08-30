@@ -1,19 +1,14 @@
 import { useContext } from "react"
 import { TranslationContext } from "~/contexts/translation"
-import { translations, TranslationKeys } from "~/i18n"
+import { Language, translations, TranslationKeys } from "~/i18n"
+
+const FALLBACK_LANGUAGE: Language = "pt"
 
 export function useTranslation() {
 	const context = useContext(TranslationContext)
 
-	if (!context) {
-		return {
-			t: (key: TranslationKeys) => key,
-			setLanguage: () => {},
-			language: "pt",
-		}
-	}
-
-	const { language, setLanguage } = context
+	const language = context?.language ?? FALLBACK_LANGUAGE
+	const setLanguage = context?.setLanguage ?? (() => {})
 
 	return {
 		t: (key: TranslationKeys) => translations[language][key],

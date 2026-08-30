@@ -1,24 +1,54 @@
-import type { MetaFunction } from "@remix-run/node"
+import type { LoaderFunctionArgs, MetaFunction } from "@remix-run/node"
+import { About } from "~/components/about"
+import { Contact } from "~/components/contact"
 import { ProfessionalExperience } from "~/components/experience"
 import { Intro } from "~/components/intro"
 import { Projects } from "~/components/projects"
 import { Skills } from "~/components/skills"
 import { translations } from "~/i18n"
 
-export const meta: MetaFunction = () => {
+// Social scrapers reject relative image URLs, and the deploy domain is not
+// known at build time — so the origin comes off the request.
+export function loader({ request }: LoaderFunctionArgs) {
+	return { origin: new URL(request.url).origin }
+}
+
+export const meta: MetaFunction<typeof loader> = ({ data }) => {
+	const { name, role, tagline } = translations.pt
+	const title = `${name} — ${role}`
+	const origin = data?.origin ?? ""
+	const image = `${origin}/og.png`
+
 	return [
-		{ title: translations.pt.homeMetadataTitle },
-		{ name: translations.pt.homeMetadataDescription },
+		{ title },
+		{ name: "description", content: tagline },
+
+		{ property: "og:type", content: "website" },
+		{ property: "og:title", content: title },
+		{ property: "og:description", content: tagline },
+		{ property: "og:locale", content: "pt_BR" },
+		{ property: "og:url", content: origin },
+		{ property: "og:image", content: image },
+		{ property: "og:image:width", content: "1200" },
+		{ property: "og:image:height", content: "630" },
+		{ property: "og:image:alt", content: title },
+
+		{ name: "twitter:card", content: "summary_large_image" },
+		{ name: "twitter:title", content: title },
+		{ name: "twitter:description", content: tagline },
+		{ name: "twitter:image", content: image },
 	]
 }
 
 export default function Index() {
 	return (
-		<div className="flex flex-col items-center p-64 max-w-screen max-[1380px]:p-32 max-[1120px]:p-16 max-[700px]:p-4 min-h-screen">
+		<main className="mx-auto w-full max-w-[78rem] px-4 pb-8 sm:px-8">
 			<Intro />
+			<About />
 			<ProfessionalExperience />
 			<Skills />
 			<Projects />
-		</div>
+			<Contact />
+		</main>
 	)
 }
