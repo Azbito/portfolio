@@ -104,6 +104,24 @@ export const technologies: Technologies[] = [
 		group: TechGroup.FRONTEND,
 	},
 	{
+		id: 911,
+		name: "ASP.NET",
+		icon: TECHNOLOGIES_ASSETS_PATH("dotnetcore"),
+		group: TechGroup.BACKEND,
+	},
+	{
+		id: 914,
+		name: "TISS",
+		icon: TECHNOLOGIES_ASSETS_PATH("xml"),
+		group: TechGroup.BACKEND,
+	},
+	{
+		id: 912,
+		name: ".NET",
+		icon: TECHNOLOGIES_ASSETS_PATH("dotnetcore"),
+		group: TechGroup.FRONTEND,
+	},
+	{
 		id: 8,
 		name: "NodeJS",
 		icon: TECHNOLOGIES_ASSETS_PATH("nodejs"),
@@ -131,6 +149,12 @@ export const technologies: Technologies[] = [
 		id: 122,
 		name: "Prisma",
 		icon: TECHNOLOGIES_ASSETS_PATH("prisma"),
+		group: TechGroup.DATA,
+	},
+	{
+		id: 913,
+		name: "Entity Framework",
+		icon: TECHNOLOGIES_ASSETS_PATH("dotnetcore"),
 		group: TechGroup.DATA,
 	},
 	{
