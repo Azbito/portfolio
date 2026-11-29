@@ -1,10 +1,14 @@
 import type { LoaderFunctionArgs, MetaFunction } from "@remix-run/node"
 import { About } from "~/components/about"
-import { Contact } from "~/components/contact"
+import { ContactCta, SiteFooter } from "~/components/contact"
 import { ProfessionalExperience } from "~/components/experience"
-import { Intro } from "~/components/intro"
+import { Hero } from "~/components/hero"
 import { Projects } from "~/components/projects"
-import { Skills } from "~/components/skills"
+import { Ticker } from "~/components/ticker"
+import { useHashScroll } from "~/hooks/useHashScroll"
+import { usePopIn } from "~/hooks/usePopIn"
+import { SiteNav } from "~/components/site-nav"
+import { SkillsStrip, StackPanel } from "~/components/skills"
 import { translations } from "~/i18n"
 
 // Social scrapers reject relative image URLs, and the deploy domain is not
@@ -41,14 +45,25 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => {
 }
 
 export default function Index() {
+	usePopIn("main .frame > .frame-grid > *")
+	useHashScroll()
+
 	return (
-		<main className="mx-auto w-full max-w-[78rem] px-4 pb-8 sm:px-8">
-			<Intro />
-			<About />
-			<ProfessionalExperience />
-			<Skills />
-			<Projects />
-			<Contact />
+		<main className="mx-auto w-full max-w-[110rem] px-4 py-6 sm:px-8 sm:py-10">
+			<div className="frame">
+				<div className="frame-grid md:grid-cols-6 xl:grid-cols-12">
+					<SiteNav />
+					<Hero />
+					<About />
+					<SkillsStrip />
+					<Ticker />
+					<Projects />
+					<ProfessionalExperience />
+					<StackPanel />
+					<ContactCta />
+					<SiteFooter />
+				</div>
+			</div>
 		</main>
 	)
 }

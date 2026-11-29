@@ -10,8 +10,6 @@ import type { LinksFunction } from "@remix-run/node"
 import "./tailwind.css"
 import { TranslationProvider } from "./contexts/translation"
 import { PopUpProvider } from "./contexts/popup"
-import { SiteHeader } from "./components/site-header"
-import { ScrollMap } from "./components/scroll-map"
 import { Toast } from "./components/toast"
 
 export const links: LinksFunction = () => [
@@ -23,7 +21,7 @@ export const links: LinksFunction = () => [
 	},
 	{
 		rel: "stylesheet",
-		href: "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap",
+		href: "https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&display=swap",
 	},
 ]
 
@@ -43,12 +41,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
 				<meta
 					name="theme-color"
 					media="(prefers-color-scheme: light)"
-					content="#eceef2"
+					content="#f4f2ec"
 				/>
 				<meta
 					name="theme-color"
 					media="(prefers-color-scheme: dark)"
-					content="#0a0a10"
+					content="#15151c"
 				/>
 				<Meta />
 				<Links />
@@ -67,8 +65,6 @@ export default function App() {
 	return (
 		<TranslationProvider>
 			<PopUpProvider>
-				<SiteHeader />
-				<ScrollMap />
 				<Outlet />
 				<Toast />
 			</PopUpProvider>

@@ -23,32 +23,21 @@ export const en = {
 	site: "Website",
 	now: "the moment",
 	padlock: "Padlock",
-	"project-metropole": "Garage system for GTA Online",
+	"project-gargantua-work":
+		"I am the primary developer of a hospital management platform, owning feature delivery from technical design through production support. I built asynchronous processing pipelines with BullMQ, Redis and background workers to handle high-volume healthcare data jobs, and implemented integration with the Brazilian healthcare interoperability standards TISS and TUSS over SOAP, covering the claims billing flow and denial (glosa) handling with insurers. Together with the tech lead I analyze and optimize slow queries and endpoints at the database level, and I review pull requests and manage the Kanban flow to clear bottlenecks and keep delivery predictable. I also introduced end-to-end test coverage with Playwright, which reduced regressions across critical clinical workflows.",
 	"project-metropole-work":
-		"Development and maintenance of systems using an enterprise framework, including interfaces, backend, and server-side scripts. Responsible for reviewing pull requests when necessary, actively participating in the design and technical analysis of new features, implementing emergency hotfixes, and investigating complex failures/crashes through reverse engineering techniques and advanced technical analysis.",
+		"I developed and maintained frontend interfaces, backend services and game-server scripts on a proprietary, closed-source enterprise framework. I diagnosed undocumented production crashes through reverse engineering and memory analysis with IDA Pro and WinDbg, restoring stability without any access to vendor source code, and shipped emergency hotfixes during live incidents affecting an active user base. I contributed to technical analysis and feature design and reviewed pull requests across the team.",
+	"project-bood":
+		"I owned development of bood PDV, a point-of-sale product for order and financial management used by commercial clients. I built dynamic, responsive interfaces in React, Next.js and React Native for web and mobile, and designed and deployed serverless microservices on AWS using Lambda, S3, DynamoDB, Cognito, Amplify and CloudWatch. On the backend I worked across two runtimes, building production services in Java with Spring Boot alongside the Node.js stack, and I wrote scheduled web scraping routines in Python that also ran in production. I mentored intern developers and supported the tech lead in monitoring pull requests and code reviews.",
+	"project-gfchaos":
+		"I applied reverse engineering in C++ and x86 Assembly to a closed-source MMORPG client and server, shipping new content with no access to the original source code. I implemented an entirely new playable character class and a new in-game item by analyzing and patching the binaries and extending native structures, and rebuilt parts of the client interface to expose that content to players. I maintained the web interfaces serving roughly 100 concurrent daily players, debugged complex low-level issues and optimized server performance through binary and memory analysis. I also ran the Discord community infrastructure of about 1,000 members and reviewed the English and French localization of in-game content.",
+	"project-redepet":
+		"I took part in building RedePet, a real-time pet tracking platform built around QR codes. When someone scans the QR code on the collar, the owner's phone alerts instantly, showing who scanned it and their precise location.",
+	"project-metropole": "Garage system for GTA Online",
 	"project-ans":
 		"A data processing application designed to handle and analyze ANS data.",
 	privateSourceCode: "The source code for this project is private",
 	skills: "Skills",
-	"project-bood": `Responsible for developing dynamic interfaces;<br />
-Code maintenance;<br />
-Responsible for teaching intern developers to program;<br />
-Assistant to the TL in monitoring PRs and code reviews;<br />
-Lead developer for the development of bood pdv software - order and financial management software.<br />`,
-	"project-gfchaos": `System developer for a private MMORPG server, focused on implementing new features, bug fixes and performance optimization.
-<br/>
-Development and maintenance of front-end interfaces for the GFChaos MMORPG server, ensuring an optimized experience for approximately 100 players online daily.
-<br/>
-Responsible for building and managing the Discord server, facilitating interaction and communication between approximately 1000 members.
-<br/>
-Addition of new content and functionalities to the game to provide a dynamic and engaging experience for the community.
-<br/>
-Utilization of reverse engineering skills to solve complex technical problems and optimize server performance.
-<br/>
-Review and correction of English and French translations.
-<br/>
-Improvement of the launcher, developed in Electron, for security measures against cheats.
-`,
 	"project-chaosify-editor": `
 Game map editor that generates maps from FSM files and collisions via SMP files for the GFChaos game.
 <br/>
@@ -69,32 +58,25 @@ It also comes with the Discord RPC library to signal to your Discord friends the
 <br/>
 In its original GFChaos code, graphic fog manipulation is not possible. A key was also added that when pressed, the fog will disappear; thus leaving the map clean.
 `,
-	"project-babama": `
-Website developed to facilitate players' searches for Grand Fantasia game items, using Levenshtein algorithm for proximity searches, since players use slang or minimize the name for certain items. Additionally, it contains bitwise flag filters to find items that have the desired characteristics.
-`,
 	"project-bood-pdv": `
 Software developed to meet restaurant needs for financial and order management.
 `,
-	"project-gym": `
-A backend project that performs CRUD operations for gyms, check-ins and students. Students can only check-in if they are actually at the gym using a mathematical formula to calculate this. Student authentication is done by JWT token.
-`,
 	"project-nes": `
 NES emulators use CPU6502, which is used in various retro consoles. Such as Nintendo Game Boy, Atari 2600, Atari 7800, Commodore 64, Apple II and BBC Micro. For NES game interpretation, a Just-In-Time (JIT) compiler was used with a hand-written table of Assembly instructions that are used in this CPU model.
-`,
-	"project-pigz": `
-Mobile application for delivery drivers. The driver can register using email and password or even with their Google account. If the customer places an order, a new delivery will be notified on the driver's phone with the address. Each accepted/refused delivery will be counted and will show on screen how many were accepted and refused. At the end, the amount earned for the day appears on screen.
-`,
-	"project-hardware": `
-CLI developed for CPU monitoring
-`,
-	"project-forum": `
-A fullstack forum project. Authentication is done by JWT token. Users can post their opinions with the community, delete their own posts and also use their own profile picture by uploading them to AWS S3 bucket.
 `,
 
 	present: "present",
 	copyFailed: "Couldn't copy. Use:",
 	privateLabel: "Private",
 	sectionIntro: "Intro",
+	helloBadge: "Hey, I am Thiago",
+	connectWith: "Connect with me",
+	readMore: "Read more",
+	readLess: "Read less",
+	previous: "Previous",
+	next: "Next",
+	getInTouch: "Get in touch",
+	navExperience: "Experience",
 	pageMap: "Page map",
 
 	heroHeadline: "From pixel to opcode.",

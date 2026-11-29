@@ -110,6 +110,12 @@ export const technologies: Technologies[] = [
 		group: TechGroup.BACKEND,
 	},
 	{
+		id: 910,
+		name: "NestJS",
+		icon: TECHNOLOGIES_ASSETS_PATH("nestjs"),
+		group: TechGroup.BACKEND,
+	},
+	{
 		id: 9,
 		name: "Fastify",
 		icon: Fastify,

@@ -1,10 +1,8 @@
 import { useId, useState } from "react"
-import { motion, useReducedMotion } from "framer-motion"
 import { ChevronDown } from "lucide-react"
 
 import { experiences, ExperiencesProps, LogoPlate } from "~/_data/experience"
 import { SafeHTML } from "./safe-html"
-import { SectionHeading } from "./section-heading"
 import { useTranslation } from "~/hooks/useTranslation"
 import { TranslationKeys } from "~/i18n"
 import { cn } from "~/lib/utils"
@@ -23,7 +21,7 @@ function CompanyMark({
 	return (
 		<div
 			className={cn(
-				"flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-md border border-line",
+				"flex size-11 shrink-0 items-center justify-center overflow-hidden border-[3px] border-rule shadow-[3px_3px_0_var(--rule)]",
 				plate === LogoPlate.WHITE
 					? "bg-white"
 					: "bg-[#14151c] dark:bg-white",
@@ -34,7 +32,7 @@ function CompanyMark({
 					src={icon}
 					alt=""
 					className={cn(
-						"h-9 w-9 object-contain",
+						"h-8 w-8 object-contain",
 						flipMark && "brightness-200 dark:brightness-0",
 					)}
 				/>
@@ -45,13 +43,12 @@ function CompanyMark({
 	)
 }
 
-function ExperienceRecord({
+function TimelineItem({
 	description,
 	...item
 }: ExperiencesProps & { description: string }) {
 	const [expanded, setExpanded] = useState(false)
 	const { t, language } = useTranslation()
-	const reduced = useReducedMotion()
 	const panelId = useId()
 
 	const isCurrent = item.endTime === "now"
@@ -63,101 +60,77 @@ function ExperienceRecord({
 	const preciseRange = `${formatMonthYear(item.startTime, language)} — ${
 		isCurrent ? t("present") : formatMonthYear(item.endTime, language)
 	}`
+	const duration = formatDuration(months, {
+		year: t("durationYear"),
+		years: t("durationYears"),
+		month: t("durationMonth"),
+		months: t("durationMonths"),
+	})
 
 	return (
-		<article className="record">
-			<button
-				type="button"
-				onClick={() => setExpanded((value) => !value)}
-				aria-expanded={expanded}
-				aria-controls={panelId}
-				className="record-interactive grid w-full grid-cols-[1fr_auto] items-start gap-x-5 gap-y-4 px-2 py-7 text-left sm:grid-cols-[8.5rem_1fr_auto]"
-			>
-				<div className="order-3 sm:order-1 sm:pt-1">
-					<p className="meta">{range}</p>
-					<p className="meta mt-1 text-dim/70">
-						{formatDuration(months, {
-							year: t("durationYear"),
-							years: t("durationYears"),
-							month: t("durationMonth"),
-							months: t("durationMonths"),
-						})}
+		<li className="relative ml-2 min-w-0 border-l-[3px] border-ink pl-8">
+			<span
+				aria-hidden
+				className={cn(
+					"absolute -left-[11px] top-1.5 size-4 border-[3px] border-ink",
+					isCurrent ? "animate-live bg-pink" : "bg-ink",
+				)}
+			/>
+
+			<div className="flex items-start gap-4">
+				<CompanyMark
+					icon={item.icon}
+					plate={item.plate}
+					flipMark={item.flipMark}
+				/>
+				<div className="min-w-0 flex-1">
+					<h3 className="display text-xs leading-relaxed sm:text-sm">
+						{item.title}{" "}
+						<span
+							aria-hidden
+							className="mr-2 hidden text-purple sm:inline"
+						>
+							•
+						</span>
+						<span className="block font-mono text-base normal-case sm:inline sm:text-lg">
+							{t(item.role as TranslationKeys)}
+						</span>
+					</h3>
+					<p className="meta mt-2">
+						{range} · {duration}
+						{isCurrent && (
+							<span className="ml-2 bg-pink px-1.5 py-0.5 text-black">
+								{t("current")}
+							</span>
+						)}
 					</p>
 				</div>
+			</div>
 
-				<div className="order-1 flex items-center gap-4 sm:order-2">
-					<CompanyMark
-						icon={item.icon}
-						plate={item.plate}
-						flipMark={item.flipMark}
-					/>
-					<div className="min-w-0">
-						<div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-							<h3 className="display-sm text-xl sm:text-2xl">
-								{item.title}
-							</h3>
-							{isCurrent && (
-								<span className="tag tag-accent uppercase">
-									<span
-										aria-hidden
-										className="animate-live size-1.5 rounded-full bg-accent"
-									/>
-									{t("current")}
-								</span>
-							)}
-						</div>
-						<p className="mt-1 text-sm text-dim">
-							{t(item.role as TranslationKeys)}
-						</p>
-					</div>
-				</div>
-
-				<span
-					aria-hidden
-					className="order-2 flex size-9 items-center justify-center rounded-md border border-line text-dim sm:order-3 sm:mt-1"
-				>
-					<ChevronDown
+			<div id={panelId} className="mt-4">
+				{description && (
+					<SafeHTML
 						className={cn(
-							"h-4 w-4 transition-transform duration-300",
-							expanded && "rotate-180",
+							"prose-body text-sm sm:text-base",
+							!expanded && "line-clamp-3",
 						)}
+						content={description}
 					/>
-				</span>
-			</button>
+				)}
 
-			<motion.div
-				id={panelId}
-				initial={false}
-				animate={{ height: expanded ? "auto" : 0 }}
-				transition={{
-					duration: reduced ? 0 : 0.42,
-					ease: [0.22, 1, 0.36, 1],
-				}}
-				className="overflow-hidden"
-			>
-				<div className="grid gap-6 px-2 pb-8 sm:grid-cols-[8.5rem_1fr] sm:gap-x-5">
-					<p className="meta hidden sm:block">{preciseRange}</p>
-
-					<div className="min-w-0">
-						<p className="meta mb-4 sm:hidden">{preciseRange}</p>
-
-						{description && (
-							<SafeHTML
-								className="prose-body text-sm sm:text-base"
-								content={description}
-							/>
-						)}
-
-						<div className="mt-6 flex flex-wrap gap-1.5">
+				{expanded && (
+					<>
+						<p className="meta mt-4">{preciseRange}</p>
+						<ul className="mt-4 flex flex-wrap gap-2">
 							{item.technologies.map((technology) => (
-								<span key={technology} className="tag">
+								<li key={technology} className="chip">
 									{technology}
-								</span>
+								</li>
 							))}
-						</div>
+						</ul>
 
 						{item.links.length > 0 && (
-							<div className="mt-6 flex flex-wrap gap-5">
+							<div className="mt-4 flex flex-wrap gap-5">
 								{item.links.map((link) => (
 									<a
 										key={link.url}
@@ -172,13 +145,27 @@ function ExperienceRecord({
 								))}
 							</div>
 						)}
-					</div>
-				</div>
-			</motion.div>
-		</article>
+					</>
+				)}
+
+				<button
+					type="button"
+					onClick={() => setExpanded((value) => !value)}
+					aria-expanded={expanded}
+					aria-controls={panelId}
+					className="link-quiet mt-3"
+				>
+					{expanded ? t("readLess") : t("readMore")}
+					<ChevronDown
+						className={cn("h-4 w-4", expanded && "rotate-180")}
+					/>
+				</button>
+			</div>
+		</li>
 	)
 }
 
+/** Pink label cell + timeline cell, as part of one row of the frame. */
 export function ProfessionalExperience() {
 	const { t } = useTranslation()
 
@@ -191,21 +178,23 @@ export function ProfessionalExperience() {
 	})
 
 	return (
-		<section id="experience" className="w-full scroll-mt-24 pt-32">
-			<SectionHeading
-				code="EXP"
-				title={t("professionalExperience")}
-				count={`${String(ordered.length).padStart(2, "0")} ${t("unitCompanies")}`}
-			/>
-
-			<div className="mt-12 border-b border-line">
-				{ordered.map((item) => (
-					<ExperienceRecord
-						{...item}
-						key={item.key}
-						description={t(item.key as TranslationKeys)}
-					/>
-				))}
+		<section
+			id="experience"
+			className="cell flex scroll-mt-4 flex-col md:col-span-6 xl:col-span-7"
+		>
+			<h2 className="cell-pink label border-b-[3px] border-rule p-4 text-xs">
+				{t("professionalExperience")}
+			</h2>
+			<div className="flex-1 p-6 sm:p-8">
+				<ol className="grid gap-x-12 gap-y-10 xl:grid-cols-2">
+					{ordered.map((item) => (
+						<TimelineItem
+							{...item}
+							key={item.key}
+							description={t(item.key as TranslationKeys)}
+						/>
+					))}
+				</ol>
 			</div>
 		</section>
 	)

@@ -14,6 +14,12 @@ export interface ProjectsProps {
 
 export const projects: ProjectsProps[] = [
 	{
+		title: "RedePet",
+		key: "project-redepet",
+		technologies: ["QR Code", "Real-time", "Geolocation"],
+		private: true,
+	},
+	{
 		title: "NES Emulator",
 		key: "project-nes",
 		technologies: ["C++", "CPU6502", "JIT"],
@@ -21,23 +27,16 @@ export const projects: ProjectsProps[] = [
 		href: "https://github.com/Azbito/nes-emulator",
 	},
 	{
-		title: "bood pdv",
-		key: "project-bood-pdv",
-		technologies: [
-			"Javascript",
-			"ElectronJS",
-			"AWS Lambda",
-			"AWS Gateway",
-			"AWS S3",
-		],
+		title: "Chaosify",
+		key: "project-chaosify",
+		technologies: ["C++", "Assembly x86", "SHA-01"],
 		private: true,
 	},
 	{
-		title: "Hardware Pulse CLI",
-		key: "project-hardware",
-		private: false,
-		technologies: ["GoLang"],
-		href: "https://github.com/Azbito/hardware-pulse-cli",
+		title: "Chaosify Editor",
+		key: "project-chaosify-editor",
+		technologies: ["C++"],
+		private: true,
 	},
 	{
 		title: "ANS Data Processor",
@@ -54,6 +53,18 @@ export const projects: ProjectsProps[] = [
 		href: "https://github.com/Azbito/ans-data-processor",
 	},
 	{
+		title: "bood pdv",
+		key: "project-bood-pdv",
+		technologies: [
+			"Javascript",
+			"ElectronJS",
+			"AWS Lambda",
+			"AWS Gateway",
+			"AWS S3",
+		],
+		private: true,
+	},
+	{
 		title: "Metropole Garage",
 		key: "project-metropole",
 		private: false,
@@ -61,44 +72,10 @@ export const projects: ProjectsProps[] = [
 			"Lua",
 			"FiveM",
 			"Typescript",
-			"ReactJS",
+			"React",
 			"MySQL",
 			"Docker",
 		],
 		href: "https://github.com/Azbito/metropole-garage",
-	},
-	{
-		title: "Chaosify Editor",
-		key: "project-chaosify-editor",
-		technologies: ["C++"],
-		private: true,
-	},
-	{
-		title: "Chaosify",
-		key: "project-chaosify",
-		technologies: ["C++", "Assembly x86", "SHA-01"],
-		private: true,
-	},
-	{
-		title: "Babama's Book",
-		key: "project-babama",
-		href: "https://babama-book.vercel.app/",
-		private: true,
-		technologies: ["Typescript", "NextJS", "Cloudflare R2"],
-	},
-	{
-		title: "FindGyms",
-		key: "project-gym",
-		private: false,
-		href: "https://github.com/Azbito/nodejs-solid",
-		technologies: ["Typescript", "Prisma", "NodeJS", "SOLID"],
-	},
-
-	{
-		title: "Desafio Pigz",
-		key: "project-pigz",
-		technologies: ["Typescript", "React Native", "Google Firebase"],
-		private: false,
-		href: "https://github.com/Azbito/desafio-frontend-mobile",
 	},
 ]

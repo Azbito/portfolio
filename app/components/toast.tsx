@@ -22,12 +22,14 @@ export function Toast() {
 		<div
 			role="status"
 			aria-live="polite"
-			className="panel-raised fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 px-4 py-3 shadow-lg sm:left-auto sm:right-6 sm:translate-x-0"
+			className="fixed bottom-6 left-1/2 z-50 flex w-[min(22rem,calc(100vw-2rem))] -translate-x-1/2 items-center gap-3 border-[3px] border-rule bg-cell p-4 shadow-[6px_6px_0_var(--rule)] sm:left-auto sm:right-6 sm:translate-x-0"
 		>
-			<Check className="h-4 w-4 shrink-0 text-accent" />
+			<span className="grid size-9 shrink-0 place-items-center border-[3px] border-black bg-lime text-black">
+				<Check className="h-4 w-4" />
+			</span>
 			<div className="flex flex-col">
-				<span className="meta">{popup.title}</span>
-				<span className="meta-value">{popup.description}</span>
+				<span className="label">{popup.title}</span>
+				<span className="text-base">{popup.description}</span>
 			</div>
 		</div>
 	)

@@ -8,11 +8,11 @@ export function ModeToggle() {
 		<button
 			type="button"
 			onClick={toggleTheme}
-			className="icon-button"
+			className="sq-btn !size-9"
 			aria-label="Light / dark"
 		>
-			<SunIcon className="h-[1.05rem] w-[1.05rem] dark:hidden" />
-			<MoonIcon className="hidden h-[1.05rem] w-[1.05rem] dark:block" />
+			<SunIcon className="h-4 w-4 dark:hidden" />
+			<MoonIcon className="hidden h-4 w-4 dark:block" />
 		</button>
 	)
 }

@@ -1,29 +1,52 @@
-import { ArrowUpRight, Lock } from "lucide-react"
+import { useState } from "react"
+import { ArrowUpRight, ChevronLeft, ChevronRight, Lock } from "lucide-react"
 
 import { projects, ProjectsProps } from "~/_data/projects"
 import { SafeHTML } from "./safe-html"
-import { SectionHeading } from "./section-heading"
 import { useTranslation } from "~/hooks/useTranslation"
 import { TranslationKeys } from "~/i18n"
+import { cn } from "~/lib/utils"
 
-function ProjectRecord({
+/** Cover colours cycle so neighbouring projects never look the same. */
+const COVERS = ["bg-pink", "bg-lime", "bg-purple", "bg-yellow"] as const
+
+function ProjectSlide({
+	project,
+	index,
 	description,
-	...project
-}: ProjectsProps & { description: string }) {
+}: {
+	project: ProjectsProps
+	index: number
+	description: string
+}) {
 	const { t } = useTranslation()
+	const [expanded, setExpanded] = useState(false)
 	const [anchor, ...rest] = project.technologies
 
 	return (
-		<article className="record grid gap-x-5 gap-y-4 py-8 sm:grid-cols-[8.5rem_1fr]">
-			<p className="meta sm:pt-2">{anchor}</p>
+		<article className="slide-in border-[3px] border-rule bg-cell shadow-[6px_6px_0_var(--rule)]">
+			<div
+				className={cn(
+					"relative flex h-36 items-end justify-between border-b-[3px] border-rule p-4 sm:h-44",
+					COVERS[index % COVERS.length],
+				)}
+			>
+				<span
+					aria-hidden
+					className="display text-[clamp(2.5rem,9vw,4.5rem)] leading-none text-white [-webkit-text-stroke:0.1em_#000] [paint-order:stroke_fill]"
+				>
+					{String(index + 1).padStart(2, "0")}
+				</span>
+				<span className="chip chip-on-color">{anchor}</span>
+			</div>
 
-			<div className="min-w-0">
+			<div className="p-5 sm:p-6">
 				<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-					<h3 className="display-sm text-xl sm:text-2xl">
+					<h3 className="display text-sm sm:text-base">
 						{project.title}
 					</h3>
 					{project.private && (
-						<span className="tag uppercase">
+						<span className="chip">
 							<Lock className="h-3 w-3" />
 							{t("privateLabel")}
 						</span>
@@ -32,23 +55,40 @@ function ProjectRecord({
 
 				{description.includes("<") ? (
 					<SafeHTML
-						className="prose-body mt-3 text-sm sm:text-base"
+						className={cn(
+							"prose-body mt-3 text-sm sm:text-base",
+							!expanded && "line-clamp-5",
+						)}
 						content={description}
 					/>
 				) : (
-					<p className="prose-body mt-3 text-sm sm:text-base">
+					<p
+						className={cn(
+							"prose-body mt-3 text-sm sm:text-base",
+							!expanded && "line-clamp-5",
+						)}
+					>
 						{description}
 					</p>
 				)}
 
+				<button
+					type="button"
+					onClick={() => setExpanded((value) => !value)}
+					aria-expanded={expanded}
+					className="link-quiet mt-2"
+				>
+					{expanded ? t("readLess") : t("readMore")}
+				</button>
+
 				{rest.length > 0 && (
-					<div className="mt-5 flex flex-wrap gap-1.5">
+					<ul className="mt-4 flex flex-wrap gap-2">
 						{rest.map((technology) => (
-							<span key={technology} className="tag">
+							<li key={technology} className="chip">
 								{technology}
-							</span>
+							</li>
 						))}
-					</div>
+					</ul>
 				)}
 
 				<div className="mt-5">
@@ -57,13 +97,13 @@ function ProjectRecord({
 							href={project.href}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="link-quiet"
+							className="btn btn-sm"
 						>
 							{project.private ? t("site") : t("sourceCode")}
 							<ArrowUpRight className="h-3.5 w-3.5" />
 						</a>
 					) : (
-						<p className="meta normal-case tracking-normal">
+						<p className="meta !normal-case !tracking-normal">
 							{t("privateSourceCode")}
 						</p>
 					)}
@@ -73,23 +113,73 @@ function ProjectRecord({
 	)
 }
 
+/** One project at a time, with arrows and dots. */
 export function Projects() {
 	const { t } = useTranslation()
+	const [current, setCurrent] = useState(0)
+
+	const go = (delta: number) =>
+		setCurrent(
+			(value) => (value + delta + projects.length) % projects.length,
+		)
+
+	const project = projects[current]
 
 	return (
-		<section id="work" className="w-full scroll-mt-24 pt-32">
-			<SectionHeading
-				code="WRK"
-				title={t("projects")}
-				count={`${projects.length} ${t("unitProjects")}`}
-			/>
+		<section
+			id="work"
+			className="cell scroll-mt-4 p-5 sm:p-8 md:col-span-6 xl:col-span-5"
+		>
+			<div className="flex flex-wrap items-center justify-between gap-4">
+				<div>
+					<h2 className="label text-base sm:text-lg">
+						{t("projects")}
+					</h2>
+					<p className="meta mt-2">
+						{current + 1} / {projects.length} {t("unitProjects")}
+					</p>
+				</div>
+				<div className="flex gap-3">
+					<button
+						type="button"
+						onClick={() => go(-1)}
+						aria-label={t("previous")}
+						className="sq-btn sq-btn-pink"
+					>
+						<ChevronLeft className="h-5 w-5" />
+					</button>
+					<button
+						type="button"
+						onClick={() => go(1)}
+						aria-label={t("next")}
+						className="sq-btn sq-btn-pink"
+					>
+						<ChevronRight className="h-5 w-5" />
+					</button>
+				</div>
+			</div>
 
-			<div className="mt-12 border-b border-line">
-				{projects.map((project) => (
-					<ProjectRecord
-						{...project}
-						key={project.key}
-						description={t(project.key as TranslationKeys)}
+			<div className="mt-6" aria-live="polite">
+				<ProjectSlide
+					key={project.key}
+					project={project}
+					index={current}
+					description={t(project.key as TranslationKeys)}
+				/>
+			</div>
+
+			<div className="mt-6 flex justify-center gap-3">
+				{projects.map((item, index) => (
+					<button
+						key={item.key}
+						type="button"
+						onClick={() => setCurrent(index)}
+						aria-label={item.title}
+						aria-current={index === current}
+						className={cn(
+							"size-4 border-[3px] border-rule",
+							index === current ? "bg-pink" : "bg-cell",
+						)}
 					/>
 				))}
 			</div>

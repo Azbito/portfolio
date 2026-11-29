@@ -22,32 +22,21 @@ export const pt = {
 	changeTheme: "Trocar tema",
 	changeLanguage: "Trocar idioma",
 	padlock: "Cadeado",
-	"project-metropole": "Sistema de garagem para GTA Online",
+	"project-gargantua-work":
+		"Sou o desenvolvedor principal de uma plataforma de gestão hospitalar, responsável pela entrega de funcionalidades desde o desenho técnico até o suporte em produção. Construí pipelines de processamento assíncrono com BullMQ, Redis e workers em background para lidar com cargas de dados de saúde em alto volume, e implementei a integração com os padrões brasileiros de interoperabilidade em saúde TISS e TUSS via SOAP, cobrindo o fluxo de faturamento de contas e o tratamento de glosas com as operadoras. Junto com o tech lead, analiso e otimizo queries e endpoints lentos no nível de banco de dados, reviso pull requests e gerencio o fluxo do Kanban para destravar gargalos e manter a entrega previsível. Também introduzi cobertura de testes end-to-end com Playwright, o que reduziu regressões em fluxos clínicos críticos.",
 	"project-metropole-work":
-		"Desenvolvimento e manutenção de sistemas utilizando framework empresarial, incluindo interfaces, backend e scripts para o servidor. Atuação na revisão de pull requests sempre que necessário, participação ativa na concepção e análise técnica de novas funcionalidades, implementação de correções emergenciais (hotfixes) e investigação de falhas/crashes complexos por meio de técnicas de engenharia reversa e análise técnica avançada.",
+		"Desenvolvi e mantive interfaces de frontend, serviços de backend e scripts de game server sobre um framework empresarial proprietário e de código fechado. Diagnostiquei crashes de produção não documentados por meio de engenharia reversa e análise de memória com IDA Pro e WinDbg, restaurando a estabilidade sem qualquer acesso ao código-fonte do fornecedor, e entreguei hotfixes emergenciais durante incidentes ao vivo que afetavam uma base de usuários ativa. Contribuí na análise técnica e na concepção de novas funcionalidades e revisei pull requests do time.",
+	"project-bood":
+		"Fui responsável pelo desenvolvimento do bood PDV, um produto de ponto de venda para gestão de comandas e financeiro usado por clientes comerciais. Construí interfaces dinâmicas e responsivas em React, Next.js e React Native para web e mobile, e projetei e publiquei microsserviços serverless na AWS usando Lambda, S3, DynamoDB, Cognito, Amplify e CloudWatch. No backend atuei em dois runtimes, construindo serviços em produção com Java e Spring Boot ao lado da stack Node.js, e escrevi rotinas agendadas de web scraping em Python que também rodavam em produção. Ensinei desenvolvedores estagiários e auxiliei o tech lead no acompanhamento de pull requests e code reviews.",
+	"project-gfchaos":
+		"Apliquei engenharia reversa em C++ e Assembly x86 sobre o cliente e o servidor de um MMORPG de código fechado, entregando conteúdo novo sem acesso ao código-fonte original. Implementei uma classe jogável inteiramente nova e um novo item de jogo analisando e patcheando os binários e estendendo estruturas nativas, e reconstruí partes da interface do cliente para expor esse conteúdo aos jogadores. Mantive as interfaces web que atendiam cerca de 100 jogadores simultâneos por dia, depurei problemas complexos de baixo nível e otimizei o desempenho do servidor por meio de análise binária e de memória. Também mantive a infraestrutura da comunidade no Discord, com cerca de 1.000 membros, e revisei a localização em inglês e francês do conteúdo do jogo.",
+	"project-redepet":
+		"Participei do desenvolvimento do RedePet, uma plataforma de rastreio de pets em tempo real por QR Code. Quando alguém escaneia o QR Code da coleira, o celular do dono apita na hora e mostra quem escaneou, com a localização precisa.",
+	"project-metropole": "Sistema de garagem para GTA Online",
 	"project-ans":
 		"Uma aplicação de processamento de dados projetado para lidar e analisar dados da ANS.",
 	privateSourceCode: "O código fonte desse projeto é privado",
 	skills: "Habilidades",
-	"project-bood": `Responsável pelo desenvolvimento de interfaces dinâmicas;<br />
-Manutenção de código;<br />
-Responsável por ensinar desenvolvedores estagiários a programar;<br />
-Auxiliar do TL a monitorar PRs e code reviews;<br />
-Desenvolvedor principal pelo desenvolvimento do software bood pdv - software de gestão de comandas e financeiro.<br />`,
-	"project-gfchaos": `Desenvolvedor de sistemas para um servidor MMORPG privado, focado na implementação de novos recursos, correções de bugs e otimização de desempenho.
-<br/>
-Desenvolvimento e manutenção de interfaces front-end para o servidor MMORPG GFChaos, garantindo uma experiência otimizada para aproximadamente 100 jogadores online diariamente.
-<br/>
-Responsável pela construção e gestão do servidor Discord, facilitando a interação e comunicação entre aproximadamente 1000 membros.
-<br/>
-Adição de novos conteúdos e funcionalidades ao jogo para proporcionar uma experiência dinâmica e envolvente para a comunidade.
-<br/>
-Utilização de habilidades de engenharia reversa para resolver problemas técnicos complexos e otimizar o desempenho do servidor.
-<br/>
-Revisão e correção de traduções em inglês e francês.
-<br/>
-Melhoria do launcher, desenvolvido em Electron, para medidas de segurança contra cheats.
-`,
 	"project-chaosify-editor": `
 Editor de mapas de jogo que gera mapas a partir de arquivos de FSM e colisões via arquivos SMP para o jogo GFChaos.
 <br/>
@@ -68,32 +57,25 @@ Acompanha também com a biblioteca do Discord RPC para sinalizar aos seus amigos
 <br/>
 Em seu código original de GFChaos, não é possível manipulação gráfica de névoa. Foi adicionado também uma tecla que ao ser pressionada, a névoa desaparecerá; deixando assim o mapa limpo.
 `,
-	"project-babama": `
-Site desenvolvido para facilitar aos jogadores ãs buscas de itens do jogo Grand Fantasia, utilizando algoritmo de Levenshtein para buscas de aproximidade, já que os jogadores utilizam gírias ou minificam o nome para certos itens. Além disso, contém filtros de flags de bitwise para encontrar itens que tem as características desejadas
-`,
 	"project-bood-pdv": `
   Software desenvolvido para atender as necessidades dos restaurantes para gestão financeira e pedidos.
 `,
-	"project-gym": `
-Um projeto backend que realiza CRUD de academias, check-ins e alunos. Os alunos só podem fazer check-in se estiverem realmente na academia usando uma fórmula matemática para calcular isso. A autenticação dos alunos é feita por token JWT.
-`,
 	"project-nes": `
 	Os emuladores de NES utilizam CPU6502, o qual é utilizado em diversos consoles retrôs. Como, por exemplo, Nintendo Game Boy, Atari 2600, Atari 7800, Commodore 64, Apple II e BBC Micro. Para interpretação de jogos de NES, foi utilizado compilador Just-In-Time (JIT) com uma tabela escrita a mão das instruções Assembly que são utilizadas nesse modelo de CPU.
-`,
-	"project-pigz": `
-Aplicativo móvel para entregadores. O entregador pode se registrar usando e-mail e senha ou mesmo com sua conta do Google. Se o cliente fizer o pedido, uma nova entrega será notificada no celular do entregador com o endereço. Cada entrega aceita/recusada será contada e mostrará na tela quantas foram aceitas e recusadas. No final, o valor ganho no dia aparece na tela.
-`,
-	"project-hardware": `
-CLI desenvolvida para monitoramento da CPU
-`,
-	"project-forum": `
-Um projeto fullstack de fórum. A autenticação é feita por token JWT. Os usuários podem postar suas opiniões com a comunidade, excluir suas próprias postagens e também usar sua própria foto de perfil fazendo upload delas no bucket AWS S3.
 `,
 
 	present: "agora",
 	copyFailed: "Não foi possível copiar. Use:",
 	privateLabel: "Privado",
 	sectionIntro: "Início",
+	helloBadge: "Olá, eu sou o Thiago",
+	connectWith: "Fale comigo",
+	readMore: "Ver mais",
+	readLess: "Ver menos",
+	previous: "Anterior",
+	next: "Próximo",
+	getInTouch: "Entrar em contato",
+	navExperience: "Experiência",
 	pageMap: "Mapa da página",
 
 	heroHeadline: "Do pixel ao opcode.",

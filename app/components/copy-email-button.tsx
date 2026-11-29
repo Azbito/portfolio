@@ -27,7 +27,7 @@ export function CopyEmailButton({ className }: { className?: string }) {
 		<button
 			type="button"
 			onClick={handleCopy}
-			className={cn("btn-outline", className)}
+			className={cn("btn", className)}
 		>
 			<Copy className="h-3.5 w-3.5" />
 			{t("copyEmail")}
